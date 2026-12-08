@@ -1,0 +1,37 @@
+/* Final selected cobalt portfolio: shared desktop and mobile refinements. */
+:root { --space-section: clamp(3rem, 5vw, 5rem); }
+.cover, .contact-reveal { width: 100%; height: auto; min-height: 0; max-height: none; aspect-ratio: 16 / 9; overflow: hidden; }
+.cover { padding: 1rem var(--page-gutter) clamp(1rem, 3vw, 3rem); }
+.cover__media img { object-position: 50% 60%; }
+.cover h1 { font-size: clamp(2rem, 6vw, 5.5rem); line-height: 1.04; }
+.cover .hero__role { font-size: clamp(1rem, 2.2vw, 1.875rem); line-height: 1.25; }
+.cover .hero__meta { margin-top: .6rem; }
+.cover__veil { background: linear-gradient(transparent 48%, rgb(0 0 0 / .18) 65%, rgb(0 0 0 / .8)); }
+.contact-reveal img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; }
+h2 { font-size: clamp(2rem, 3.5vw, 3.25rem); }
+#ueber-mich .about { gap: 1.4rem; }
+#ueber-mich .about__lead { max-width: 56rem; font-size: clamp(1.35rem, 2.1vw, 1.8rem); line-height: 1.4; margin: 0; }
+#ueber-mich .about__text { max-width: 62rem; font-size: 1.125rem; line-height: 1.65; margin: 0; }
+.lede { font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.55; }
+.split, .stack, .cv { row-gap: 2.5rem; }
+.project-summary { grid-column: 1 / -1; padding: 1.75rem; background: var(--color-accent); }
+.project-summary > .block { margin-top: 1rem; }
+#impact-hub .table { font-size: .875rem; line-height: 1.5; }
+#impact-hub .table :is(th,td) { padding-block: .8rem; overflow-wrap: anywhere; }
+.contact-panel { min-height: min(44rem, 85svh); padding: 3rem 1rem; gap: 1.25rem; }
+.contact-panel h2 { font-size: clamp(2.4rem, 5vw, 4.5rem); }
+.menu { letter-spacing: .04em; }
+a:focus-visible, video:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+@media(max-width: 40rem) {
+ .menu { grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: .875rem; letter-spacing: .015em; padding: .25rem .5rem; }
+ .menu > a, .menu .lang { min-height: 44px; display: flex; align-items: center; justify-content: center; }
+ .menu .lang a { padding: .5rem; }
+ .cover { padding-inline: .75rem; padding-bottom: .8rem; }
+ .cover h1 { white-space: normal; }
+ .cover .hero__meta { margin-top: .3rem; }
+ .cover .hero__role { max-width: 28ch; }
+ .media-row { gap: 1rem; scroll-snap-type: x mandatory; padding-bottom: .75rem; }
+ .media-row > .media { flex: 0 0 82%; scroll-snap-align: start; }
+ .project-summary { padding: 1.25rem; }
+ .contact-panel { min-height: 32rem; }
+}

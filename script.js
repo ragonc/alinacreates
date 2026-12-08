@@ -42,6 +42,7 @@ const watch = new IntersectionObserver((entries) => {
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const label = document.documentElement.lang.startsWith('de') ? 'Video abspielen' : 'Play video';
   document.querySelectorAll('.media-row').forEach((row) => {
+    if (row.closest('#ugc')) return;
     const [first, ...rest] = row.querySelectorAll('video');
     if (!first) return;
     // A pause while in view is the visitor's (the page pauses only what has left the screen)
@@ -94,13 +95,4 @@ if (reel) {
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') start(); });
 }
 
-// The fixed capsule gets .is-aside while any heading is in the band it covers (the top of the screen down
-// to just under it); styles.css moves it out of view there, below 60rem only.
-// ponytail: the band is measured once at load; recompute on resize if a rotated phone ever needs it
-const bar = document.querySelector('.bar');
-const under = new Set();
-const band = new IntersectionObserver((entries) => {
-  entries.forEach(({ target, isIntersecting }) => under[isIntersecting ? 'add' : 'delete'](target));
-  bar.classList.toggle('is-aside', under.size > 0);
-}, { rootMargin: `0px 0px ${Math.round(bar.getBoundingClientRect().bottom + 8 - innerHeight)}px 0px` });
-document.querySelectorAll('.sheet h2, .sheet h3').forEach((heading) => band.observe(heading));
+

@@ -1,0 +1,16 @@
+:root {
+  --variant-menu: #303E78;
+  --color-bg: #F2F0E9;
+  --color-accent: #C9CCDF;
+  --color-slot: var(--color-accent);
+  --color-paper-clear: transparent;
+}
+.menu { background-color: var(--variant-menu); color: #fff; --color-paper: #fff; }
+#skills, .contact-curtain, .contact-reveal { background-color: var(--color-accent); }
+.contact-icon { color: var(--color-accent); }
+.linkedin svg path { fill: var(--color-accent); }
+.contact-link:hover .contact-icon { background-color: var(--variant-menu); }
+.cover__media img { object-position: 50% 32%; }
+@media (max-width: 40rem) { .cover__media img { object-position: 50% 35%; } }
+
+.contact-reveal, .contact-reveal img { width: 100%; height: auto; }
